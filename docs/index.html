@@ -7,114 +7,144 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --orange:#f97316;--amber:#fbbf24;--rose:#f43f5e;
+  --orange:#f97316;--amber:#fbbf24;--rose:#f43f5e;--teal:#14b8a6;
   --bg:#0a0806;--surface:rgba(249,115,22,.08);
   --glass:rgba(249,115,22,.06);--glass-border:rgba(249,115,22,.15);
-  --text:#f5f0eb;--muted:#a89f94;
+  --text:#f5f0eb;--muted:#a89f94;--radius:16px;
 }
-body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
-
-/* bg mesh */
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
 .bg-mesh{position:fixed;inset:0;z-index:-1;overflow:hidden}
 .bg-mesh .orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.18;animation:drift 20s ease-in-out infinite}
-.orb.a{width:500px;height:500px;background:var(--orange);top:-10%;left:-5%;animation-delay:0s}
+.orb.a{width:500px;height:500px;background:var(--orange);top:-10%;left:-5%}
 .orb.b{width:400px;height:400px;background:var(--rose);bottom:-10%;right:-5%;animation-delay:-7s}
 .orb.c{width:350px;height:350px;background:var(--amber);top:50%;left:50%;animation-delay:-14s}
+.orb.d{width:280px;height:280px;background:var(--teal);bottom:30%;left:10%;animation-delay:-3s}
 @keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.08)}66%{transform:translate(-30px,40px) scale(.94)}}
 
-/* glass nav */
-.glass-nav{position:fixed;top:0;width:100%;z-index:100;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:rgba(10,8,6,.7);border-bottom:1px solid var(--glass-border);padding:.9rem 2rem;display:flex;align-items:center;justify-content:space-between}
+.glass-nav{position:fixed;top:0;width:100%;z-index:100;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:rgba(10,8,6,.75);border-bottom:1px solid var(--glass-border);padding:.9rem 2rem;display:flex;align-items:center;justify-content:space-between}
 .glass-nav .logo{display:flex;align-items:center;gap:.6rem;font-size:1.3rem;font-weight:700;color:var(--text);text-decoration:none}
 .glass-nav .logo svg{width:28px;height:28px}
-.glass-nav .nav-links{display:flex;gap:1.5rem}
-.glass-nav .nav-links a{color:var(--muted);text-decoration:none;font-size:.9rem;transition:color .2s}
+.glass-nav .nav-links{display:flex;gap:1.2rem;align-items:center}
+.glass-nav .nav-links a{color:var(--muted);text-decoration:none;font-size:.88rem;transition:color .2s}
 .glass-nav .nav-links a:hover{color:var(--orange)}
+.nav-cta{background:linear-gradient(135deg,var(--orange),var(--rose));color:#fff!important;padding:5px 14px;border-radius:8px;font-weight:600;font-size:.82rem}
 
-/* hero */
-.hero{padding:8rem 2rem 4rem;text-align:center;max-width:900px;margin:0 auto}
+.container{max-width:1000px;margin:0 auto;padding:0 24px}
+
+.hero{padding:8rem 2rem 3rem;text-align:center;max-width:900px;margin:0 auto}
 .hero .badge{display:inline-flex;gap:.5rem;padding:.4rem 1rem;border-radius:99px;background:var(--surface);border:1px solid var(--glass-border);font-size:.75rem;color:var(--amber);letter-spacing:.08em;margin-bottom:1.5rem;text-transform:uppercase;font-weight:600}
-.hero h1{font-size:3.2rem;font-weight:800;line-height:1.1;margin-bottom:1rem}
+.hero h1{font-size:clamp(2.2rem,5vw,3.2rem);font-weight:800;line-height:1.1;margin-bottom:1rem}
 .hero h1 .gradient-text{background:linear-gradient(135deg,var(--orange),var(--amber),var(--rose));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.hero p{font-size:1.15rem;color:var(--muted);max-width:600px;margin:0 auto 2rem}
-.hero .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:2rem}
-.tag{padding:.3rem .8rem;border-radius:99px;font-size:.75rem;font-weight:600;border:1px solid}
-.tag.orange{background:rgba(249,115,22,.12);color:var(--orange);border-color:rgba(249,115,22,.25)}
-.tag.amber{background:rgba(251,191,36,.12);color:var(--amber);border-color:rgba(251,191,36,.25)}
-.tag.rose{background:rgba(244,63,94,.12);color:var(--rose);border-color:rgba(244,63,94,.25)}
-.tag.blue{background:rgba(59,130,246,.12);color:#60a5fa;border-color:rgba(59,130,246,.25)}
+.hero p{font-size:1.05rem;color:var(--muted);max-width:600px;margin:0 auto 1.5rem}
+.hero-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem}
+.hero-btn{padding:10px 22px;border-radius:12px;text-decoration:none;font-weight:700;font-size:.9rem;transition:all .3s}
+.hero-btn.primary{background:linear-gradient(135deg,var(--orange),var(--rose));color:#fff;box-shadow:0 4px 20px rgba(249,115,22,.3)}
+.hero-btn.primary:hover{transform:translateY(-2px);box-shadow:0 6px 30px rgba(249,115,22,.4)}
+.hero-btn.secondary{background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--glass-border);color:var(--text)}
+.hero-btn.secondary:hover{border-color:var(--orange)}
 
-/* architecture */
-.arch-section{max-width:900px;margin:0 auto 4rem;padding:0 2rem}
-.arch-section h2{font-size:1.8rem;font-weight:700;margin-bottom:1.5rem;text-align:center}
-.arch-flow{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-bottom:2rem}
-.arch-box{backdrop-filter:blur(12px);background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;padding:1rem 1.4rem;text-align:center;min-width:140px}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:.6rem;max-width:700px;margin:1.5rem auto 0}
+.stat-pill{background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:.8rem;text-align:center;transition:all .3s}
+.stat-pill:hover{border-color:var(--orange);transform:translateY(-2px)}
+.stat-num{font-size:1.3rem;font-weight:800;background:linear-gradient(135deg,var(--orange),var(--amber));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-label{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:.1rem}
+
+section{padding:3rem 0}
+.section-title{font-size:1.5rem;font-weight:700;text-align:center;margin-bottom:2rem}
+.section-title .accent{color:var(--orange)}
+
+/* Architecture */
+.arch-flow{display:flex;flex-wrap:wrap;justify-content:center;gap:0;align-items:center;max-width:900px;margin:0 auto 2rem;padding:0 2rem}
+.arch-box{backdrop-filter:blur(12px);background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;padding:1rem 1.4rem;text-align:center;min-width:140px;transition:all .3s}
+.arch-box:hover{border-color:var(--orange);transform:translateY(-3px)}
 .arch-box .label{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.3rem}
-.arch-box .value{font-weight:700;font-size:1rem}
-.arch-arrow{display:flex;align-items:center;color:var(--orange);font-size:1.5rem}
+.arch-box .value{font-weight:700;font-size:.95rem}
+.arch-arrow{display:flex;align-items:center;color:var(--orange);font-size:1.3rem;padding:0 6px}
 
-/* feature grid */
-.features{max-width:1000px;margin:0 auto 4rem;padding:0 2rem}
-.features h2{font-size:1.8rem;font-weight:700;text-align:center;margin-bottom:1.5rem}
-.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}
-.glass-card{backdrop-filter:blur(12px);background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:1.5rem;transition:transform .25s,border-color .25s}
+/* Checkout Pipeline */
+.pipeline{display:flex;flex-wrap:wrap;justify-content:center;gap:0;align-items:center;max-width:900px;margin:0 auto;padding:0 2rem}
+.pipe-step{background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:1.1rem 1.3rem;text-align:center;flex:0 1 170px;transition:all .3s}
+.pipe-step:hover{border-color:var(--orange);transform:translateY(-3px)}
+.pipe-step .pipe-icon{font-size:1.4rem;margin-bottom:.3rem}
+.pipe-step h4{font-size:.82rem;font-weight:700;margin-bottom:.15rem}
+.pipe-step p{font-size:.7rem;color:var(--muted)}
+.pipe-arrow{font-size:1.2rem;color:var(--orange);padding:0 5px;flex:0 0 auto}
+
+/* Features */
+.features{max-width:950px;margin:0 auto;padding:0 2rem}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.glass-card{backdrop-filter:blur(12px);background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);padding:1.4rem;transition:transform .25s,border-color .25s}
 .glass-card:hover{transform:translateY(-4px);border-color:rgba(249,115,22,.35)}
-.glass-card .icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:.8rem;font-size:1.3rem}
+.glass-card .icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:.7rem;font-size:1.2rem}
 .glass-card .icon.or{background:rgba(249,115,22,.15);color:var(--orange)}
 .glass-card .icon.am{background:rgba(251,191,36,.15);color:var(--amber)}
 .glass-card .icon.ro{background:rgba(244,63,94,.15);color:var(--rose)}
-.glass-card .icon.bl{background:rgba(59,130,246,.15);color:#60a5fa}
-.glass-card h3{font-size:1.05rem;margin-bottom:.4rem}
-.glass-card p{font-size:.88rem;color:var(--muted);line-height:1.5}
+.glass-card .icon.te{background:rgba(20,184,166,.15);color:var(--teal)}
+.glass-card h3{font-size:.95rem;margin-bottom:.3rem}
+.glass-card p{font-size:.82rem;color:var(--muted);line-height:1.5}
 
-/* tech tags */
-.tech-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;max-width:800px;margin:0 auto 4rem;padding:0 2rem}
-.tech-tag{padding:.4rem 1rem;border-radius:8px;font-size:.8rem;background:var(--surface);border:1px solid var(--glass-border);color:var(--muted);font-weight:500}
-
-/* design table */
-.decisions{max-width:900px;margin:0 auto 4rem;padding:0 2rem}
-.decisions h2{font-size:1.8rem;font-weight:700;text-align:center;margin-bottom:1.5rem}
+/* Decisions */
+.decisions{max-width:900px;margin:0 auto;padding:0 2rem}
 .decision-grid{display:grid;gap:1rem}
-.decision-card{backdrop-filter:blur(12px);background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;padding:1.2rem 1.5rem}
-.decision-card h4{color:var(--orange);font-size:.95rem;margin-bottom:.4rem}
-.decision-card p{font-size:.85rem;color:var(--muted)}
-.decision-card .chosen{color:var(--amber);font-weight:600;font-size:.85rem;margin-bottom:.3rem}
+.decision-card{backdrop-filter:blur(12px);background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;padding:1.2rem 1.5rem;transition:all .3s}
+.decision-card:hover{border-color:var(--orange);transform:translateY(-2px)}
+.decision-card h4{color:var(--orange);font-size:.9rem;margin-bottom:.3rem}
+.decision-card p{font-size:.82rem;color:var(--muted)}
+.decision-card .chosen{color:var(--amber);font-weight:600;font-size:.82rem;margin-bottom:.2rem}
 
-/* footer */
+/* Quick Start */
+.install-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;max-width:900px;margin:0 auto;padding:0 2rem}
+.install-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);padding:1.3rem;backdrop-filter:blur(12px);transition:all .3s}
+.install-card:hover{border-color:var(--orange);transform:translateY(-2px)}
+.install-card h3{font-size:.9rem;margin-bottom:.5rem;color:var(--orange);display:flex;align-items:center;gap:8px}
+.install-card code{display:block;background:rgba(0,0,0,.4);padding:8px 12px;border-radius:8px;font-size:.72rem;color:var(--amber);margin-top:.4rem;overflow-x:auto;font-family:'Fira Code',monospace;line-height:1.6}
+
+.tech-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;max-width:800px;margin:2rem auto;padding:0 2rem}
+.tech-tag{padding:.35rem .9rem;border-radius:8px;font-size:.78rem;background:var(--surface);border:1px solid var(--glass-border);color:var(--muted);font-weight:500;transition:all .3s}
+.tech-tag:hover{background:rgba(249,115,22,.12);border-color:var(--orange)}
+
 footer{text-align:center;padding:3rem 2rem;color:var(--muted);font-size:.82rem;border-top:1px solid var(--glass-border)}
+footer a{text-decoration:none}
 
-/* chat */
-.chat-fab{position:fixed;bottom:1.5rem;right:1.5rem;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--rose));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(249,115,22,.35);z-index:200;transition:transform .2s;animation:fabPulse 3s ease-in-out infinite}
+/* Chat */
+.chat-fab{position:fixed;bottom:1.5rem;right:1.5rem;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--rose));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(249,115,22,.35);z-index:200;transition:transform .2s}
 .chat-fab:hover{transform:scale(1.1)}
 .chat-fab svg{width:26px;height:26px;fill:#fff}
-@keyframes fabPulse{0%,100%{box-shadow:0 4px 24px rgba(249,115,22,.35)}50%{box-shadow:0 4px 32px rgba(249,115,22,.55)}}
-.chat-window{position:fixed;bottom:5.5rem;right:1.5rem;width:370px;max-height:500px;border-radius:16px;backdrop-filter:blur(20px);background:rgba(10,8,6,.92);border:1px solid var(--glass-border);z-index:200;display:none;flex-direction:column;overflow:hidden;animation:chatUp .3s ease}
+.chat-window{position:fixed;bottom:5.5rem;right:1.5rem;width:370px;max-height:520px;border-radius:var(--radius);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);background:rgba(10,8,6,.92);border:1px solid var(--glass-border);z-index:200;display:none;flex-direction:column;overflow:hidden;animation:chatUp .3s ease}
 @keyframes chatUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 .chat-header{padding:.8rem 1rem;border-bottom:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center}
-.chat-header h4{font-size:.95rem;background:linear-gradient(135deg,var(--orange),var(--amber));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.chat-header button{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.2rem}
-.chat-msgs{flex:1;overflow-y:auto;padding:.8rem;display:flex;flex-direction:column;gap:.5rem;max-height:340px}
-.msg-bot,.msg-user{padding:.6rem .9rem;border-radius:12px;font-size:.85rem;max-width:85%;line-height:1.45}
-.msg-bot{background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.15);align-self:flex-start;color:var(--text)}
-.msg-user{background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.2);align-self:flex-end;color:var(--text)}
-.chat-suggestions{display:flex;flex-wrap:wrap;gap:.4rem;padding:0 .8rem .5rem}
-.chat-suggestions button{background:var(--surface);border:1px solid var(--glass-border);color:var(--amber);font-size:.72rem;padding:.3rem .7rem;border-radius:99px;cursor:pointer;transition:background .2s}
-.chat-suggestions button:hover{background:rgba(249,115,22,.15)}
+.chat-header h4{font-size:.92rem;color:var(--orange);display:flex;align-items:center;gap:6px}
+.chat-header .dot{width:7px;height:7px;background:var(--amber);border-radius:50%;animation:pu 2s infinite}
+@keyframes pu{0%,100%{opacity:1}50%{opacity:.4}}
+.chat-header button{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.2rem;transition:color .3s}
+.chat-header button:hover{color:#fff}
+.chat-msgs{flex:1;overflow-y:auto;padding:.8rem;display:flex;flex-direction:column;gap:.5rem;min-height:240px;max-height:320px}
+.msg-bot,.msg-user{padding:.6rem .9rem;border-radius:12px;font-size:.82rem;max-width:85%;line-height:1.45;animation:mi .3s ease}
+@keyframes mi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.msg-bot{background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.15);align-self:flex-start}
+.msg-user{background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.2);align-self:flex-end}
+.chat-sug{display:flex;flex-wrap:wrap;gap:.35rem;padding:4px .8rem}
+.chat-sug button{background:var(--surface);border:1px solid var(--glass-border);color:var(--amber);font-size:.7rem;padding:.25rem .65rem;border-radius:99px;cursor:pointer;transition:all .2s}
+.chat-sug button:hover{background:rgba(249,115,22,.15);border-color:var(--orange)}
 .chat-input-row{display:flex;border-top:1px solid var(--glass-border);padding:.5rem}
 .chat-input-row input{flex:1;background:transparent;border:none;color:var(--text);padding:.5rem;font-size:.85rem;outline:none}
-.chat-input-row button{background:linear-gradient(135deg,var(--orange),var(--rose));border:none;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.chat-input-row input::placeholder{color:var(--muted)}
+.chat-input-row button{background:linear-gradient(135deg,var(--orange),var(--rose));border:none;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s}
+.chat-input-row button:hover{transform:scale(1.05)}
 .chat-input-row button svg{width:16px;height:16px;fill:#fff}
 
-@media(max-width:600px){
+@media(max-width:768px){
   .hero h1{font-size:2rem}
   .glass-nav .nav-links{display:none}
   .chat-window{width:calc(100% - 2rem);right:1rem}
-  .arch-flow{flex-direction:column;align-items:center}
-  .arch-arrow{transform:rotate(90deg)}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .arch-flow,.pipeline{flex-direction:column}
+  .arch-arrow,.pipe-arrow{transform:rotate(90deg)}
 }
 </style>
 </head>
 <body>
-<div class="bg-mesh"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
+<div class="bg-mesh"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="orb d"></div></div>
 
 <nav class="glass-nav">
   <a href="#" class="logo">
@@ -122,128 +152,211 @@ footer{text-align:center;padding:3rem 2rem;color:var(--muted);font-size:.82rem;b
     MarketHub
   </a>
   <div class="nav-links">
-    <a href="#features">Features</a>
     <a href="#architecture">Architecture</a>
+    <a href="#checkout">Checkout</a>
+    <a href="#features">Features</a>
+    <a href="#setup">Setup</a>
     <a href="#decisions">Decisions</a>
-    <a href="https://github.com/kalid-bee/marketplace">GitHub</a>
+    <a href="https://github.com/Kthesword/marketplace" target="_blank" class="nav-cta">GitHub &#8599;</a>
   </div>
 </nav>
 
 <section class="hero">
-  <div class="badge">Go · Next.js 16 · PostgreSQL 16</div>
+  <div class="badge">Go 1.22+ &middot; Next.js 16 &middot; React 19 &middot; PostgreSQL 16</div>
   <h1>Multi-Vendor<br><span class="gradient-text">E-Commerce Platform</span></h1>
   <p>Production-grade marketplace with BFF architecture, ACID checkout, per-seller order split, and financial snapshot integrity — built with zero heavy frameworks.</p>
-  <div class="tags">
-    <span class="tag orange">Multi-Vendor</span>
-    <span class="tag amber">ACID Checkout</span>
-    <span class="tag rose">BFF Security</span>
-    <span class="tag blue">React 19</span>
-    <span class="tag orange">Clean Architecture</span>
+  <div class="hero-links">
+    <a href="https://github.com/Kthesword/marketplace" target="_blank" class="hero-btn primary">View Source</a>
+    <a href="#features" class="hero-btn secondary">Explore Features</a>
+  </div>
+  <div class="stats-row">
+    <div class="stat-pill"><div class="stat-num">3</div><div class="stat-label">Layer BFF</div></div>
+    <div class="stat-pill"><div class="stat-num">6</div><div class="stat-label">Tables</div></div>
+    <div class="stat-pill"><div class="stat-num">0</div><div class="stat-label">Routing Deps</div></div>
+    <div class="stat-pill"><div class="stat-num">ACID</div><div class="stat-label">Checkout</div></div>
+    <div class="stat-pill"><div class="stat-num">&#162;</div><div class="stat-label">Integer Money</div></div>
   </div>
 </section>
 
-<section class="arch-section" id="architecture">
-  <h2>Architecture Flow</h2>
-  <div class="arch-flow">
-    <div class="arch-box"><div class="label">Client</div><div class="value" style="color:var(--orange)">React 19 UI</div></div>
-    <div class="arch-arrow">→</div>
-    <div class="arch-box"><div class="label">BFF Layer</div><div class="value" style="color:var(--amber)">Next.js Proxy</div></div>
-    <div class="arch-arrow">→</div>
-    <div class="arch-box"><div class="label">Backend</div><div class="value" style="color:var(--rose)">Go REST API</div></div>
-    <div class="arch-arrow">→</div>
-    <div class="arch-box"><div class="label">Database</div><div class="value" style="color:#60a5fa">PostgreSQL 16</div></div>
-  </div>
-</section>
+<div class="container">
+  <section id="architecture">
+    <h2 class="section-title">System <span class="accent">Architecture</span></h2>
+    <div class="arch-flow">
+      <div class="arch-box"><div class="label">Client</div><div class="value" style="color:var(--orange)">React 19 UI</div></div>
+      <div class="arch-arrow">&#8594;</div>
+      <div class="arch-box"><div class="label">BFF Layer</div><div class="value" style="color:var(--amber)">Next.js Proxy</div></div>
+      <div class="arch-arrow">&#8594;</div>
+      <div class="arch-box"><div class="label">Backend</div><div class="value" style="color:var(--rose)">Go REST API</div></div>
+      <div class="arch-arrow">&#8594;</div>
+      <div class="arch-box"><div class="label">Database</div><div class="value" style="color:var(--teal)">PostgreSQL 16</div></div>
+    </div>
+  </section>
 
-<section class="features" id="features">
-  <h2>Key Features</h2>
-  <div class="feature-grid">
-    <div class="glass-card"><div class="icon or">🛒</div><h3>Multi-Vendor Cart</h3><p>Buyers add items from multiple sellers into one persistent cart. Checkout atomically splits into one order per seller, linked by checkout_id.</p></div>
-    <div class="glass-card"><div class="icon am">🔒</div><h3>ACID Concurrency</h3><p>Pessimistic locking with SELECT FOR UPDATE, consistent ordering by product ID, all-or-nothing rollback on insufficient stock.</p></div>
-    <div class="glass-card"><div class="icon ro">💰</div><h3>Financial Integrity</h3><p>All currency in integer cents (BIGINT). Historical snapshots in order_items preserve price accuracy even after product changes.</p></div>
-    <div class="glass-card"><div class="icon bl">📦</div><h3>Order State Machine</h3><p>Finite state transitions — Pending → Shipped → Delivered for sellers, Pending → Cancelled for buyers. Compare-and-swap prevents lost updates.</p></div>
-    <div class="glass-card"><div class="icon or">🛡️</div><h3>BFF Security</h3><p>JWT stored in httpOnly SameSite cookies via Next.js BFF. Zero token exposure to browser JavaScript, mitigating XSS harvesting.</p></div>
-    <div class="glass-card"><div class="icon am">⚡</div><h3>Zero Frameworks</h3><p>Go 1.22+ standard library net/http with native method matching and wildcards. No Gin, no Fiber, no Echo — zero external routing dependencies.</p></div>
-  </div>
-</section>
+  <!-- Checkout Pipeline -->
+  <section id="checkout">
+    <h2 class="section-title">Checkout <span class="accent">Pipeline</span></h2>
+    <div class="pipeline">
+      <div class="pipe-step"><div class="pipe-icon">&#128722;</div><h4>Add to Cart</h4><p>Items from multiple sellers in one persistent cart</p></div>
+      <div class="pipe-arrow">&#8594;</div>
+      <div class="pipe-step"><div class="pipe-icon">&#128274;</div><h4>Lock Stock</h4><p>SELECT FOR UPDATE with ORDER BY to prevent deadlocks</p></div>
+      <div class="pipe-arrow">&#8594;</div>
+      <div class="pipe-step"><div class="pipe-icon">&#128230;</div><h4>Split Orders</h4><p>One order per seller linked by checkout_id UUID</p></div>
+      <div class="pipe-arrow">&#8594;</div>
+      <div class="pipe-step"><div class="pipe-icon">&#9989;</div><h4>Atomic Commit</h4><p>All-or-nothing: rollback on any stock failure</p></div>
+    </div>
+  </section>
 
-<section class="decisions" id="decisions">
-  <h2>Design Decisions</h2>
-  <div class="decision-grid">
-    <div class="decision-card"><h4>Money Representation</h4><div class="chosen">✓ int64 / BIGINT (cents)</div><p>Floating-point math introduces binary rounding errors. Integer cents eliminate them entirely.</p></div>
-    <div class="decision-card"><h4>Multi-Seller Checkout</h4><div class="chosen">✓ Grouped orders with checkout_id UUID</div><p>Avoids ambiguous state when sellers have different fulfillment timelines. Each order has a single owner.</p></div>
-    <div class="decision-card"><h4>Concurrency Control</h4><div class="chosen">✓ SELECT FOR UPDATE with ORDER BY</div><p>Pessimistic row locking enforces strict queueing and eliminates deadlocks under flash-sale contention.</p></div>
-    <div class="decision-card"><h4>Auth Flow</h4><div class="chosen">✓ BFF with httpOnly cookie</div><p>Tokens in localStorage are exposed to XSS and third-party script scraping. httpOnly cookies can't be accessed by browser JS.</p></div>
-  </div>
-</section>
+  <section id="features">
+    <h2 class="section-title">Core <span class="accent">Features</span></h2>
+    <div class="features">
+      <div class="feature-grid">
+        <div class="glass-card"><div class="icon or">&#128722;</div><h3>Multi-Vendor Cart</h3><p>Buyers add items from multiple sellers into one persistent cart. Checkout atomically splits into one order per seller, linked by checkout_id.</p></div>
+        <div class="glass-card"><div class="icon am">&#128274;</div><h3>ACID Concurrency</h3><p>Pessimistic locking with SELECT FOR UPDATE, consistent ordering by product ID, all-or-nothing rollback on insufficient stock.</p></div>
+        <div class="glass-card"><div class="icon ro">&#128176;</div><h3>Financial Integrity</h3><p>All currency in integer cents (BIGINT). Historical snapshots in order_items preserve price accuracy even after product changes.</p></div>
+        <div class="glass-card"><div class="icon te">&#128230;</div><h3>Order State Machine</h3><p>Finite state transitions — Pending → Shipped → Delivered for sellers, Pending → Cancelled for buyers. CAS prevents lost updates.</p></div>
+        <div class="glass-card"><div class="icon or">&#128737;</div><h3>BFF Security</h3><p>JWT stored in httpOnly SameSite cookies via Next.js BFF. Zero token exposure to browser JavaScript, mitigating XSS harvesting.</p></div>
+        <div class="glass-card"><div class="icon am">&#9889;</div><h3>Zero Frameworks</h3><p>Go 1.22+ stdlib net/http with native method matching and wildcards. No Gin, no Fiber, no Echo — zero external routing deps.</p></div>
+        <div class="glass-card"><div class="icon ro">&#128106;</div><h3>Multi-Tenant Isolation</h3><p>Sellers only see their own store, products, and orders. Middleware route guards enforce buyer vs seller role separation.</p></div>
+        <div class="glass-card"><div class="icon te">&#128200;</div><h3>Seller Dashboard</h3><p>Dedicated seller portal with store management, product CRUD, order tracking, and fulfillment status updates (ship/deliver).</p></div>
+      </div>
+    </div>
+  </section>
 
-<div class="tech-row">
-  <span class="tech-tag">Go 1.22+</span>
-  <span class="tech-tag">Next.js 16</span>
-  <span class="tech-tag">React 19</span>
-  <span class="tech-tag">TypeScript</span>
-  <span class="tech-tag">PostgreSQL 16</span>
-  <span class="tech-tag">Tailwind CSS v4</span>
-  <span class="tech-tag">bcrypt</span>
-  <span class="tech-tag">JWT HMAC-SHA256</span>
-  <span class="tech-tag">BFF Pattern</span>
-  <span class="tech-tag">Clean Architecture</span>
+  <!-- Quick Start -->
+  <section id="setup">
+    <h2 class="section-title">Quick <span class="accent">Start</span></h2>
+    <div class="install-grid">
+      <div class="install-card">
+        <h3>&#128024; Database</h3>
+        <code>git clone https://github.com/Kthesword/marketplace.git<br>cd marketplace<br>docker compose up -d<br># PostgreSQL on port 5433</code>
+      </div>
+      <div class="install-card">
+        <h3>&#9881; Backend (Go)</h3>
+        <code>cd backend<br>cp .env.example .env<br>go run ./cmd/api<br># Auto-migrates, serves :8080</code>
+      </div>
+      <div class="install-card">
+        <h3>&#127912; Frontend (Next.js)</h3>
+        <code>cd frontend<br>cp .env.example .env.local<br>npm install && npm run dev<br># Open localhost:3000</code>
+      </div>
+    </div>
+  </section>
+
+  <section id="decisions">
+    <h2 class="section-title">Design <span class="accent">Decisions</span></h2>
+    <div class="decisions">
+      <div class="decision-grid">
+        <div class="decision-card"><h4>Money Representation</h4><div class="chosen">&#10003; int64 / BIGINT (cents)</div><p>Floating-point math introduces binary rounding errors. Integer cents eliminate them entirely.</p></div>
+        <div class="decision-card"><h4>Multi-Seller Checkout</h4><div class="chosen">&#10003; Grouped orders with checkout_id UUID</div><p>Avoids ambiguous state when sellers have different fulfillment timelines. Each order has a single owner.</p></div>
+        <div class="decision-card"><h4>Concurrency Control</h4><div class="chosen">&#10003; SELECT FOR UPDATE with ORDER BY</div><p>Pessimistic row locking enforces strict queueing and eliminates deadlocks under flash-sale contention.</p></div>
+        <div class="decision-card"><h4>Auth Flow</h4><div class="chosen">&#10003; BFF with httpOnly cookie</div><p>Tokens in localStorage are exposed to XSS and third-party script scraping. httpOnly cookies can't be accessed by browser JS.</p></div>
+        <div class="decision-card"><h4>Routing</h4><div class="chosen">&#10003; Go 1.22+ stdlib net/http</div><p>Native method matching and path wildcards eliminate the need for Gin/Fiber/Echo. Fewer dependencies, smaller binary.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tech-row">
+    <span class="tech-tag">Go 1.22+</span>
+    <span class="tech-tag">Next.js 16</span>
+    <span class="tech-tag">React 19</span>
+    <span class="tech-tag">TypeScript</span>
+    <span class="tech-tag">PostgreSQL 16</span>
+    <span class="tech-tag">Tailwind CSS v4</span>
+    <span class="tech-tag">bcrypt</span>
+    <span class="tech-tag">JWT HMAC-SHA256</span>
+    <span class="tech-tag">BFF Pattern</span>
+    <span class="tech-tag">Clean Architecture</span>
+    <span class="tech-tag">Docker Compose</span>
+    <span class="tech-tag">golang-migrate</span>
+  </div>
+
+  <footer>
+    <p>MarketHub &mdash; Production-Grade Multi-Vendor E-Commerce &bull; Built by <a href="https://github.com/Kthesword" style="color:var(--orange)">Kthesword</a></p>
+  </footer>
 </div>
 
-<footer>
-  <p>MarketHub — Production-Grade Multi-Vendor E-Commerce &bull; Built by <a href="https://github.com/kalid-bee" style="color:var(--orange);text-decoration:none">kalid-bee</a></p>
-</footer>
-
-<!-- Chat FAB -->
 <button class="chat-fab" onclick="toggleChat()" aria-label="Open chat">
   <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
 </button>
 <div class="chat-window" id="chatWin">
   <div class="chat-header">
-    <h4>🛒 MarketHub Assistant</h4>
-    <button onclick="toggleChat()">✕</button>
+    <h4><span class="dot"></span> MarketHub Assistant</h4>
+    <button onclick="toggleChat()">&#10005;</button>
   </div>
-  <div class="chat-msgs" id="chatMsgs"></div>
-  <div class="chat-suggestions" id="chatSug"></div>
+  <div class="chat-msgs" id="chatMsgs">
+    <div class="msg-bot">Welcome to MarketHub! I can answer questions about our multi-vendor e-commerce platform — architecture, checkout, security, or tech stack. What would you like to know?</div>
+  </div>
+  <div class="chat-sug" id="chatSug">
+    <button onclick="askQ(this)">What is MarketHub?</button>
+    <button onclick="askQ(this)">Checkout flow?</button>
+    <button onclick="askQ(this)">Security features?</button>
+    <button onclick="askQ(this)">Tech stack?</button>
+  </div>
   <div class="chat-input-row">
-    <input id="chatIn" placeholder="Ask about MarketHub..." onkeydown="if(event.key==='Enter')send()">
-    <button onclick="send()"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+    <input id="chatIn" placeholder="Ask about MarketHub..." onkeypress="if(event.key==='Enter')sendChat()">
+    <button onclick="sendChat()"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
   </div>
 </div>
 
 <script>
-(function(){
-const KNOWLEDGE=[
-{k:["hello","hi","hey","help"],a:"Hi! I'm the MarketHub assistant. Ask me about our multi-vendor e-commerce platform — architecture, features, checkout flow, security, or tech stack!"},
-{k:["what","about","markethub","marketplace","platform"],a:"MarketHub is a production-grade multi-vendor e-commerce monorepo built with Go (clean architecture, zero heavy frameworks), Next.js 16 App Router (React 19, TypeScript), and PostgreSQL 16. It supports multiple sellers and buyers with ACID-compliant checkout."},
-{k:["feature","capabilities","can do"],a:"Key features include: multi-vendor cart with per-seller order split, ACID concurrency with pessimistic locking, financial snapshot integrity using integer cents, finite state machine for orders, BFF security pattern with httpOnly cookies, and zero-framework Go routing."},
-{k:["architecture","bff","pattern","flow"],a:"The system uses a BFF (Backend-For-Frontend) architecture. The React UI talks to the Next.js BFF proxy, which manages httpOnly cookies and injects JWT Bearer tokens before forwarding to the Go REST API on port 8080, which connects to PostgreSQL 16."},
-{k:["checkout","order","cart","buy"],a:"Buyers add items from multiple sellers into one persistent cart. At checkout, a single atomic transaction creates one order per seller, all linked by a shared checkout_id UUID. If any item has insufficient stock, the entire transaction rolls back."},
-{k:["concurrency","lock","deadlock","stock"],a:"We use pessimistic locking: SELECT FOR UPDATE OF p ORDER BY p.id locks product rows before inspecting stock. Consistent ordering by ID prevents deadlocks. All-or-nothing rollback ensures no partial orders."},
-{k:["money","cents","price","financial","currency"],a:"Every currency value is stored in integer cents (BIGINT/int64) — never floating-point. Order items store historical snapshots of product_name and unit_price_cents, so prices remain accurate even after product edits or deletions."},
-{k:["state","machine","status","ship","deliver","cancel"],a:"Orders follow a finite state machine: Sellers move Pending → Shipped → Delivered (forward-only). Buyers can cancel Pending orders. Compare-and-swap (CAS) UPDATE ensures concurrent operations don't cause lost updates."},
-{k:["security","jwt","cookie","auth","xss","token"],a:"JWTs are signed with HMAC-SHA256 and stored exclusively in httpOnly, SameSite=Lax cookies managed by the Next.js BFF layer. Browser JavaScript has zero access to raw credentials, mitigating XSS token harvesting. Passwords are hashed with bcrypt (cost 10)."},
-{k:["go","golang","backend","api","routing"],a:"The backend uses Go 1.22+ standard library net/http with native method matching (GET /path) and wildcards (/products/{id}). No external routing frameworks — zero dependencies for routing. Packages: auth, cart, order, product, store, user, middleware, httpx."},
-{k:["next","react","frontend","typescript","tailwind"],a:"The frontend uses Next.js 16 App Router with React 19 and TypeScript. Styled with Tailwind CSS v4. Pages include: product catalog with search and pagination, cart, checkout, orders, seller portal (dashboard, store, products, orders), and public seller storefronts."},
-{k:["database","postgres","sql","migration","schema"],a:"PostgreSQL 16 runs on port 5433 via Docker. Tables: users, stores, products, cart_items, orders, order_items. Migrations are embedded SQL files managed by golang-migrate, auto-applied on server startup."},
-{k:["seller","vendor","store","multi"],a:"Each seller has their own store. They manage products, view orders for their store, and update order status (ship/deliver). Sellers only see their own orders. The system supports multiple sellers with separate storefronts."},
-{k:["buyer","customer","account","role"],a:"Buyers browse the product catalog, add items to a persistent cart, checkout, and track order history. Roles are seller or buyer, enforced by middleware route guards. Test accounts: bob@buyer.com and carol@buyer.com (password123)."},
-{k:["setup","install","run","start","docker"],a:"1) Start PostgreSQL: docker compose up -d. 2) Backend: cd backend && cp .env.example .env && go run ./cmd/api (auto-migrates). 3) Frontend: cd frontend && cp .env.example .env.local && npm install && npm run dev. Open localhost:3000."},
-{k:["test","testing","verify"],a:"Backend: go test -v ./... for unit/integration tests, go vet for static analysis, go build -o bin/api for production binary. Frontend: npx tsc --noEmit for TypeScript, npm run lint for ESLint, npm run build for production build."},
-{k:["tech","stack","technology"],a:"Tech stack: Go 1.22+ (backend), Next.js 16 (BFF/frontend), React 19, TypeScript, PostgreSQL 16, Tailwind CSS v4, bcrypt, JWT HMAC-SHA256, Docker Compose, golang-migrate. Zero external routing frameworks on the backend."},
-{k:["future","roadmap","plan","next"],a:"Future enhancements include: Stripe Connect for seller payouts, RabbitMQ/NATS for async notifications, Typesense/Elasticsearch for full-text search, and EasyPost/ShipStation for shipping tracking."},
-{k:["developer","who","built","created","a2sv"],a:"MarketHub was built by kalid-bee, a junior fullstack developer experienced with Go, Next.js, React, TypeScript, and PostgreSQL. The project demonstrates production-grade e-commerce architecture with clean code practices."}
+const KB=[
+  {k:["hello","hi","hey","help"],a:"Hi! I'm the MarketHub assistant. Ask me about our multi-vendor e-commerce platform — architecture, features, checkout flow, security, or tech stack!"},
+  {k:["what","about","markethub","marketplace","platform"],a:"MarketHub is a production-grade multi-vendor e-commerce monorepo built with Go (clean architecture, zero heavy frameworks), Next.js 16 App Router (React 19, TypeScript), and PostgreSQL 16. It supports multiple sellers and buyers with ACID-compliant checkout."},
+  {k:["feature","capabilities","can do"],a:"Key features: multi-vendor cart with per-seller order split, ACID concurrency with pessimistic locking, financial snapshot integrity using integer cents, order state machine with CAS updates, BFF security with httpOnly cookies, zero-framework Go routing, multi-tenant seller isolation, and a full seller dashboard."},
+  {k:["architecture","bff","pattern","flow","layer"],a:"The system uses a 3-layer BFF architecture: React 19 UI → Next.js BFF proxy (manages httpOnly cookies, injects JWT Bearer tokens) → Go REST API on port 8080 → PostgreSQL 16 on port 5433. The BFF layer ensures zero token exposure to browser JavaScript."},
+  {k:["checkout","order","cart","buy","pipeline"],a:"Checkout pipeline: 1) Buyer adds items from multiple sellers into one persistent cart. 2) SELECT FOR UPDATE locks stock rows in consistent ID order. 3) One order per seller created, linked by checkout_id UUID. 4) Atomic commit — if any item has insufficient stock, the entire transaction rolls back."},
+  {k:["concurrency","lock","deadlock","stock","pessimistic"],a:"We use pessimistic locking: SELECT FOR UPDATE OF p ORDER BY p.id locks product rows before inspecting stock. Consistent ordering by ID prevents deadlocks. All-or-nothing rollback ensures no partial orders even under flash-sale concurrency."},
+  {k:["money","cents","price","financial","currency","bigint"],a:"Every currency value is stored in integer cents (BIGINT/int64) — never floating-point. Order items store historical snapshots of product_name and unit_price_cents, so prices remain accurate even after product edits or deletions."},
+  {k:["state","machine","status","ship","deliver","cancel","cas"],a:"Orders follow a finite state machine: Sellers move Pending → Shipped → Delivered (forward-only). Buyers can cancel Pending orders. Compare-and-swap (CAS) UPDATE ensures concurrent status changes don't cause lost updates."},
+  {k:["security","jwt","cookie","auth","xss","token","httponly"],a:"JWTs signed with HMAC-SHA256, stored in httpOnly SameSite=Lax cookies via the Next.js BFF. Browser JS has zero access to raw credentials, mitigating XSS harvesting. Passwords hashed with bcrypt (cost 10). Role-based middleware guards buyer vs seller routes."},
+  {k:["go","golang","backend","api","routing","stdlib"],a:"The backend uses Go 1.22+ stdlib net/http with native method matching (GET /path) and wildcards (/products/{id}). Zero external routing deps. Packages: auth, cart, order, product, store, user, middleware, httpx. Clean architecture with separation of concerns."},
+  {k:["next","react","frontend","typescript","tailwind"],a:"Frontend: Next.js 16 App Router with React 19 and TypeScript. Styled with Tailwind CSS v4. Pages: product catalog with search/pagination, cart, checkout, orders, seller portal (dashboard, store, products, orders), and public seller storefronts."},
+  {k:["database","postgres","sql","migration","schema","table"],a:"PostgreSQL 16 on port 5433 via Docker. 6 tables: users, stores, products, cart_items, orders, order_items. Migrations are embedded SQL files managed by golang-migrate, auto-applied on server startup. BIGINT for all monetary values."},
+  {k:["seller","vendor","store","multi","dashboard"],a:"Each seller has their own store with a dedicated portal: product CRUD, order management, fulfillment status (ship/deliver). Sellers only see their own data — multi-tenant isolation enforced by middleware. Public storefronts display seller's product catalog."},
+  {k:["buyer","customer","account","role"],a:"Buyers browse the catalog, add to cart, checkout, and track orders. Roles (seller/buyer) enforced by middleware route guards. Test accounts: bob@buyer.com and carol@buyer.com (password123)."},
+  {k:["setup","install","run","start","docker","quick"],a:"Setup: 1) docker compose up -d (PostgreSQL 5433). 2) cd backend && cp .env.example .env && go run ./cmd/api (auto-migrates, serves :8080). 3) cd frontend && cp .env.example .env.local && npm install && npm run dev (localhost:3000)."},
+  {k:["test","testing","verify"],a:"Backend: go test -v ./... for tests, go vet for static analysis, go build -o bin/api for binary. Frontend: npx tsc --noEmit for TypeScript, npm run lint for ESLint, npm run build for production."},
+  {k:["tech","stack","technology"],a:"Full stack: Go 1.22+ (backend), Next.js 16 (BFF/frontend), React 19, TypeScript, PostgreSQL 16, Tailwind CSS v4, bcrypt, JWT HMAC-SHA256, Docker Compose, golang-migrate. Zero external routing frameworks."},
+  {k:["future","roadmap","plan","next"],a:"Roadmap: Stripe Connect for seller payouts, RabbitMQ/NATS for async notifications, Typesense/Elasticsearch for full-text search, EasyPost/ShipStation for shipping, Redis for session caching, and admin dashboard."},
+  {k:["decision","design","why","chose","choice"],a:"Key decisions: int64 cents (no float rounding), checkout_id UUID (clean multi-seller split), SELECT FOR UPDATE ORDER BY (deadlock-free locking), BFF httpOnly cookies (XSS-proof auth), Go 1.22+ stdlib routing (zero deps)."},
+  {k:["developer","who","built","created","kthesword"],a:"MarketHub was built by Kthesword, a junior fullstack developer proficient in Go, Next.js, React, TypeScript, and PostgreSQL. This project demonstrates production-grade e-commerce architecture with clean code practices."},
+  {k:["compare","alternative","similar","other","different"],a:"Unlike typical MERN e-commerce apps, MarketHub uses Go (stdlib routing, no frameworks), integer cents (not float), pessimistic locking (not optimistic), BFF cookies (not localStorage JWT), and per-seller order split (not mixed carts). Every decision is production-grade."}
 ];
-const SUGGESTED=["What is MarketHub?","How does checkout work?","What security features?","What's the tech stack?"];
-const msgs=document.getElementById('chatMsgs');
-const inp=document.getElementById('chatIn');
-const sug=document.getElementById('chatSug');
-function addMsg(text,cls){const d=document.createElement('div');d.className=cls;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
-function renderSug(){sug.innerHTML='';SUGGESTED.forEach(s=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>{inp.value=s;send()};sug.appendChild(b)})}
-function findAnswer(q){q=q.toLowerCase();let best=null,bestScore=0;KNOWLEDGE.forEach(e=>{let score=0;e.k.forEach(k=>{if(q.includes(k))score++});if(score>bestScore){bestScore=score;best=e.a}});return best||"I can help with MarketHub's features, architecture, checkout flow, security, tech stack, setup instructions, and more. Try asking about one of those topics!"}
-window.toggleChat=function(){const w=document.getElementById('chatWin');if(w.style.display==='flex'){w.style.display='none'}else{w.style.display='flex';if(!msgs.children.length){addMsg("Welcome to MarketHub! 🛒 I can answer questions about our multi-vendor e-commerce platform. What would you like to know?","msg-bot");renderSug()}}};
-window.send=function(){const v=inp.value.trim();if(!v)return;addMsg(v,'msg-user');inp.value='';sug.innerHTML='';setTimeout(()=>{addMsg(findAnswer(v),'msg-bot');renderSug()},400)};
-})();
+
+function toggleChat(){const w=document.getElementById('chatWin');w.style.display=w.style.display==='flex'?'none':'flex'}
+
+function sendChat(){
+  const inp=document.getElementById('chatIn');
+  const msg=inp.value.trim();
+  if(!msg)return;
+  addMsg(msg,'msg-user');
+  inp.value='';
+  setTimeout(()=>{addMsg(getResponse(msg),'msg-bot')},400);
+}
+
+function askQ(b){
+  addMsg(b.textContent,'msg-user');
+  setTimeout(()=>{addMsg(getResponse(b.textContent),'msg-bot')},400);
+}
+
+function addMsg(text,cls){
+  const d=document.createElement('div');
+  d.className=cls;
+  d.textContent=text;
+  const c=document.getElementById('chatMsgs');
+  c.appendChild(d);
+  c.scrollTop=c.scrollHeight;
+}
+
+function getResponse(q){
+  const lower=q.toLowerCase();
+  let best=null,bestScore=0;
+  for(const e of KB){
+    let s=0;
+    for(const k of e.k){if(lower.includes(k))s+=k.length}
+    if(s>bestScore){bestScore=s;best=e}
+  }
+  return best&&bestScore>2?best.a:"I can help with MarketHub's architecture, checkout flow, security, features, tech stack, setup, and design decisions. What would you like to know?";
+}
 </script>
 </body>
 </html>
